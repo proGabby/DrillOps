@@ -32,7 +32,8 @@
     "inc-005",
     "devops-003",
     "node-004",
-    "sre-005"
+    "sre-005",
+    "tool-006"
   ],
   "history": [
     {
@@ -199,6 +200,11 @@
       "drill_id": "sre-005",
       "domain": "SRE",
       "completed_at": "2026-12-03T19:32:47.676Z"
+    },
+    {
+      "drill_id": "tool-006",
+      "domain": "Tools",
+      "completed_at": "2026-12-04T14:55:40.696Z"
     }
   ]
 }
