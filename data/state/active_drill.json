@@ -1,1 +1,25 @@
-null
+{
+  "date": "2026-12-05",
+  "topic": {
+    "key": "architecture",
+    "name": "Distributed Architecture",
+    "file": "architecture.json"
+  },
+  "question": {
+    "id": "arch-007",
+    "title": "Caching Fundamentals: Why Cache, Cache Invalidation, and TTL Expiration",
+    "domain": "Architecture",
+    "difficulty": "Beginner",
+    "scenario": "A popular news article on a media website receives 50,000 page views per second. The server queries the database for the article text on every page view, causing the database to crash. The team deploys an in-memory Redis cache, but after editors update the article headline, users still see the old headline for 24 hours.",
+    "question": "What is caching, why does reading from RAM vs Disk provide orders of magnitude speedups, and what are the trade-offs of Time-To-Live (TTL) expiration vs Event-Driven Cache Invalidation?",
+    "hints": [
+      "RAM access takes ~100 nanoseconds; SSD/Disk takes ~100 microseconds (1,000x slower).",
+      "There are only two hard things in Computer Science: cache invalidation and naming things."
+    ],
+    "answer": "1. Why Cache (The Speed of Light in Hardware):\n- RAM (Redis / Memcached): Memory access takes ~100 nanoseconds.\n- NVMe SSD / Database Disk: Disk access and relational query execution takes 1 to 10 milliseconds (10,000x to 100,000x slower).\n- Storing pre-computed query results in RAM eliminates redundant database computations and shields the database from traffic spikes.\n\n2. The Two Invalidation Strategies:\n- Time-To-Live (TTL) Expiration:\n  - Mechanism: Every cached key is assigned an expiration time (e.g., `SET key value EX 300` for 5 minutes). When the TTL expires, the key is purged automatically; the next query fetches fresh data from the database.\n  - Pros: Simple, self-cleaning; guarantees the cache cannot serve stale data indefinitely.\n  - Cons: Staleness window. If an editor updates a headline at second 1, readers see stale content until the 5-minute TTL expires.\n- Event-Driven Invalidation (Cache Eviction on Write):\n  - Mechanism: When an editor updates an article, the application executes: `UPDATE articles ...; redis.del('article:123')`.\n  - Pros: Real-time consistency; users see new headlines immediately.\n  - Cons: Complexity. If the application crashes before deleting the cache key, or if multiple concurrent writers race, stale data can remain trapped in the cache unless backed by a safety TTL.",
+    "pitfalls": "Setting infinite TTLs on cached keys without an invalidation mechanism; setting identical TTLs on millions of keys causing mass simultaneous expiration (cache avalanche).",
+    "key_takeaway": "Caching in RAM reduces latency by orders of magnitude. Use event-driven invalidation on writes for fresh data, and always attach a fallback TTL to prevent permanently stale entries."
+  },
+  "aiMockLog": "**[P1] Database CPU at 100% due to unmitigated article text queries at 50k QPS.**\n**[Alert] Redis cache layer implemented, but stale headlines persist for 24 hours post-editor update due to missing invalidation logic and rigid TTL expiration.**",
+  "sentAt": "2026-12-05T00:59:41.319Z"
+}
