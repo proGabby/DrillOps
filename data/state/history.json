@@ -34,7 +34,8 @@
     "node-004",
     "sre-005",
     "tool-006",
-    "arch-007"
+    "arch-007",
+    "inc-006"
   ],
   "history": [
     {
@@ -211,6 +212,11 @@
       "drill_id": "arch-007",
       "domain": "Architecture",
       "completed_at": "2026-12-05T15:41:14.186Z"
+    },
+    {
+      "drill_id": "inc-006",
+      "domain": "Incident Triage",
+      "completed_at": "2026-12-06T15:43:50.540Z"
     }
   ]
 }
