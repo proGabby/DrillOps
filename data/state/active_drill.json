@@ -1,1 +1,25 @@
-null
+{
+  "date": "2026-12-07",
+  "topic": {
+    "key": "devops",
+    "name": "DevOps & Containers",
+    "file": "devops.json"
+  },
+  "question": {
+    "id": "devops-004",
+    "title": "Docker Volumes vs Bind Mounts vs tmpfs",
+    "domain": "DevOps & Containers",
+    "difficulty": "Beginner",
+    "scenario": "A developer runs PostgreSQL in Docker. Whenever they stop and remove the container (`docker rm -f pg`), all database tables and rows disappear.",
+    "question": "What is the difference between a Named Volume and a Bind Mount, and which one is the production standard for persisting state across container lifecycles?",
+    "hints": [
+      "Containers have an ephemeral writable layer that gets deleted when the container is removed.",
+      "Named volumes are managed entirely by Docker inside `/var/lib/docker/volumes/`."
+    ],
+    "answer": "1. **Container Ephemeral Layer:**\nBy default, all files written inside a container are stored in a temporary writable layer on the host filesystem (managed via union filesystems like `overlay2`). When you run `docker rm`, this layer is deleted permanently.\n\n2. **Volume Types:**\n- **Named Volume (`-v my_data:/var/lib/postgresql/data`):** Managed completely by Docker inside host storage (`/var/lib/docker/volumes/`). Isolated from host OS quirks, permissions-safe, and independent of container lifecycles. This is the **production standard** for databases and stateful data.\n- **Bind Mount (`-v /path/on/host:/app`):** Maps an explicit host directory into the container. Subject to host file permissions and OS differences. Best for **local development** (live code reloading).\n- **tmpfs mount:** Stored in host memory only. Deleted when container stops. Best for sensitive ephemeral keys or high-speed cache files.",
+    "pitfalls": "Using bind mounts in production databases without managing host file permissions, leading to permission denied errors on Linux hosts.",
+    "key_takeaway": "Never rely on the container's default writable layer for state; use Docker Named Volumes for databases in production."
+  },
+  "aiMockLog": "[ALERT] P0: Production incident detected where ephemeral container storage wiped persistent database volumes upon termination. PostgreSQL state is unrecoverable due to lack of an external mount strategy.",
+  "sentAt": "2026-12-07T00:17:16.731Z"
+}
