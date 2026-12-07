@@ -35,7 +35,8 @@
     "sre-005",
     "tool-006",
     "arch-007",
-    "inc-006"
+    "inc-006",
+    "devops-004"
   ],
   "history": [
     {
@@ -217,6 +218,11 @@
       "drill_id": "inc-006",
       "domain": "Incident Triage",
       "completed_at": "2026-12-06T15:43:50.540Z"
+    },
+    {
+      "drill_id": "devops-004",
+      "domain": "DevOps & Containers",
+      "completed_at": "2026-12-07T19:42:52.664Z"
     }
   ]
 }
