@@ -36,7 +36,8 @@
     "tool-006",
     "arch-007",
     "inc-006",
-    "devops-004"
+    "devops-004",
+    "go-006"
   ],
   "history": [
     {
@@ -223,6 +224,11 @@
       "drill_id": "devops-004",
       "domain": "DevOps & Containers",
       "completed_at": "2026-12-07T19:42:52.664Z"
+    },
+    {
+      "drill_id": "go-006",
+      "domain": "Backend with Go",
+      "completed_at": "2026-12-08T18:35:28.128Z"
     }
   ]
 }
