@@ -38,7 +38,8 @@
     "inc-006",
     "devops-004",
     "go-006",
-    "node-005"
+    "node-005",
+    "sre-006"
   ],
   "history": [
     {
@@ -235,6 +236,11 @@
       "drill_id": "node-005",
       "domain": "Node.js Backend & Libuv",
       "completed_at": "2026-12-09T21:09:10.900Z"
+    },
+    {
+      "drill_id": "sre-006",
+      "domain": "SRE",
+      "completed_at": "2026-12-10T22:53:01.704Z"
     }
   ]
 }
