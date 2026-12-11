@@ -1,1 +1,25 @@
-null
+{
+  "date": "2026-12-11",
+  "topic": {
+    "key": "tools",
+    "name": "Tools & Observability",
+    "file": "tools.json"
+  },
+  "question": {
+    "id": "tool-007",
+    "title": "Linux Permissions & Octal Notation: chmod, chown, and Principle of Least Privilege",
+    "domain": "Tools",
+    "difficulty": "Beginner",
+    "scenario": "A deployment script encounters a permission denied error when executing an internal script `/opt/app/deploy.sh`. An inexperienced engineer suggests running `chmod 777 /opt/app/deploy.sh` to fix the problem immediately. The senior SRE halts the change due to severe security violations.",
+    "question": "What does octal notation (`755`, `644`, `777`) represent in Linux permissions (User, Group, Other)? Why is `chmod 777` dangerous, and what is the proper permission and ownership configuration for an executable script?",
+    "hints": [
+      "Read (r) = 4, Write (w) = 2, Execute (x) = 1. The three digits represent Owner, Group, and Others.",
+      "`777` allows ANY user on the system (including untrusted web service users) to modify or overwrite the executable with malicious code."
+    ],
+    "answer": "1. Linux Octal Permission Structure:\nPermissions consist of three octal digits corresponding to three security scopes: Owner (User), Group, and Other (Everyone else).\nNumeric values:\n- Read (`r`) = 4\n- Write (`w`) = 2\n- Execute (`x`) = 1\nSum the values to calculate permissions:\n- `7` = 4 + 2 + 1 (`rwx`: Read, Write, Execute)\n- `6` = 4 + 2 + 0 (`rw-`: Read, Write, No Execute)\n- `5` = 4 + 0 + 1 (`r-x`: Read, No Write, Execute)\n- `4` = 4 + 0 + 0 (`r--`: Read Only)\n\n2. Why `chmod 777` is a Critical Security Violation:\n`777` grants `rwxrwxrwx` permissions. This allows every user on the system (including low-privilege accounts like `www-data` or `nobody`) to overwrite, delete, or inject malicious arbitrary bash code into the script. If the script is later executed by root or a CI runner, it results in complete privilege escalation.\n\n3. Proper Least-Privilege Permissions:\n- For Executable Scripts: `chmod 750 /opt/app/deploy.sh` or `chmod 755` (Owner can read/write/execute; others can only read/execute, never write).\n- Set Proper Ownership: `chown appuser:appgroup /opt/app/deploy.sh` so only the designated application service account owns the file.",
+    "pitfalls": "Using `chmod 777` as a quick fix for permission errors; running application scripts as root instead of dedicated service accounts.",
+    "key_takeaway": "Never use `chmod 777`. Use `755` or `750` for executables and `644` or `640` for configuration files, enforcing the principle of least privilege."
+  },
+  "aiMockLog": "[ALERT] `deploy.sh` execution failed with `Permission Denied` at `/opt/app`.\n[SECURITY] Incident flagged: Attempted deployment override via world-writable `chmod 777` blocked by policy guardrails.",
+  "sentAt": "2026-12-11T09:15:40.302Z"
+}
