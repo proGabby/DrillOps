@@ -40,7 +40,8 @@
     "go-006",
     "node-005",
     "sre-006",
-    "tool-007"
+    "tool-007",
+    "arch-008"
   ],
   "history": [
     {
@@ -247,6 +248,11 @@
       "drill_id": "tool-007",
       "domain": "Tools",
       "completed_at": "2026-12-11T23:37:22.172Z"
+    },
+    {
+      "drill_id": "arch-008",
+      "domain": "Architecture",
+      "completed_at": "2026-12-12T22:17:18.934Z"
     }
   ]
 }
