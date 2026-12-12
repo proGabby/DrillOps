@@ -1,1 +1,25 @@
-null
+{
+  "date": "2026-12-12",
+  "topic": {
+    "key": "architecture",
+    "name": "Distributed Architecture",
+    "file": "architecture.json"
+  },
+  "question": {
+    "id": "arch-008",
+    "title": "Database Read Replicas vs Primary: Separating Read and Write Workloads",
+    "domain": "Architecture",
+    "difficulty": "Beginner",
+    "scenario": "A web application has a 95% read / 5% write traffic ratio. During peak traffic, user read queries (browsing catalogs, viewing profiles) saturate database CPU to 100%, causing checkout write transactions (`INSERT INTO orders`) to fail.",
+    "question": "How does Primary-Replica (Master-Slave) database replication work? How do you separate read and write connections in application code, and what is the primary operational trade-off?",
+    "hints": [
+      "The Primary node accepts all writes and replicates transaction logs (WAL/binlog) to Read Replicas asynchronously.",
+      "Read replicas can serve read-only queries (`SELECT`), but asynchronous replication introduces replication lag."
+    ],
+    "answer": "1. Primary-Replica Architecture:\n- Primary (Leader) Node: The single authority for state changes. Accepts all write transactions (`INSERT`, `UPDATE`, `DELETE`, DDL). It records every transaction in a Write-Ahead Log (WAL) or binary log.\n- Read Replicas (Followers): One or more secondary database instances that continuously stream and apply the primary's WAL. They accept read-only queries (`SELECT`).\n\n2. Application Routing Pattern:\nThe application maintains two database connection pools:\n- Write Pool (pointing to the Primary URL/VIP): Used by transactional mutations (placing orders, editing profiles, authentication).\n- Read Pool (pointing to a Load Balancer distributing queries across Read Replicas): Used for browsing product lists, viewing user profiles, reporting queries.\n\n3. The Core Operational Trade-Off: Replication Lag\nBecause replication between primary and replicas is typically asynchronous (to avoid penalizing write latency with network delays), replicas lag behind the primary by milliseconds or seconds.\n- Phenomenon: If a user updates their profile and immediately refreshes the page, the read query may hit a replica that has not yet applied the update, showing their old profile! (Addressed by 'Read-Your-Own-Writes' consistency).",
+    "pitfalls": "Sending write queries to a read replica (rejected with read-only transaction errors); assuming read replicas provide instant synchronous consistency.",
+    "key_takeaway": "Primary-Replica replication scales read throughput by directing SELECTs to replicas and writes to the Primary. Beware of asynchronous replication lag causing stale reads."
+  },
+  "aiMockLog": "[P",
+  "sentAt": "2026-12-12T09:38:44.583Z"
+}
