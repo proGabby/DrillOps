@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "topic": {
-    "key": "devops",
-    "name": "DevOps & Containers",
-    "file": "devops.json"
+    "key": "golang",
+    "name": "Backend with Go",
+    "file": "golang.json"
   },
   "question": {
-    "id": "devops-005",
-    "title": "Preventing Secrets & Bloat with .dockerignore",
-    "domain": "DevOps & Containers",
+    "id": "go-007",
+    "title": "Type Composition & Struct Embedding vs Inheritance",
+    "domain": "Backend with Go",
     "difficulty": "Beginner",
-    "scenario": "Your CI pipeline builds a Node.js image with `COPY . .`. The image size is unexpectedly 1.4 GB, and an internal security scan discovers an `.env` file containing production database credentials embedded in the public image.",
-    "question": "What caused the secret leak and image bloat, and how does `.dockerignore` prevent both before the build context is sent to the Docker daemon?",
+    "scenario": "A team creates a base struct `type Base struct { ID string }` and embeds it in `type Order struct { Base; Total float64 }`. An engineer tries to cast `var b Base = order` and the compiler fails.",
+    "question": "How does struct embedding work in Go, how are fields and methods promoted, and why does Go reject classical object-oriented polymorphism/subtyping?",
     "hints": [
-      "`docker build` copies the entire directory from the CLI client to the Docker daemon as the 'build context'.",
-      "`node_modules` built on your local laptop may contain incompatible binaries for the Linux container."
+      "Go favors composition over inheritance.",
+      "Embedding an inner struct promotes its fields and methods to the outer struct, but the outer struct is not a subtype of the inner struct."
     ],
-    "answer": "1. **Build Context Mechanics:**\nWhen you run `docker build .`, the Docker CLI tar-archives the current directory and transmits it to the Docker daemon over a socket. Any file in the folder (including `.git`, `.env`, and local `node_modules/`) is sent to the daemon and copied into the image by `COPY . .`.\n\n2. **The Solution (.dockerignore):**\nCreate a `.dockerignore` file in the repository root containing:\n```text\n.git\n.env\n.env.*\n*.log\nnode_modules\ndist\n.DS_Store\n```\nThis prevents sensitive credentials from ever leaving your local disk and prevents bloated local `node_modules` from overwriting fresh, clean Linux container dependencies.",
-    "pitfalls": "Trying to delete `.env` in a subsequent `RUN rm .env` line. In Docker, deleted files remain permanently recoverable in lower image layers.",
-    "key_takeaway": "Always create a `.dockerignore` before running your first `docker build` to prevent leaking secrets into image layers."
+    "answer": "1. **Composition over Inheritance:**\nGo does not have class inheritance or virtual method tables. When `Base` is embedded anonymously in `Order`, Go automatically **promotes** the fields and methods of `Base` so you can write `order.ID` as shorthand for `order.Base.ID`.\n\n2. **Type Identity:**\nDespite field promotion, `Order` is **NOT** a `Base`. Go does not allow assigning an `Order` struct to a `Base` variable. Go enforces polymorphism strictly through **Interfaces**, not through struct hierarchies.\n\n3. **Idiomatic Design:**\nDefine an interface if you need common behavior across distinct types:\n```go\ntype Identifiable interface {\n    GetID() string\n}\n```",
+    "pitfalls": "Shadowing embedded fields. If both `Order` and `Base` declare an `ID` field, `order.ID` accesses `Order.ID`, while `order.Base.ID` accesses the embedded struct.",
+    "key_takeaway": "Struct embedding is composition with field promotion, not subclassing; use interfaces for polymorphism."
   },
-  "aiMockLog": "[P1] SEC-ALERT: Production database credentials found in public registry node-app:latest (Image size: 1.4GB). \nPipeline failure: Unfiltered `COPY . .` command detected missing `.dockerignore` context for local `.env` assets.",
-  "sentAt": "2026-12-14T07:58:36.468Z"
+  "aiMockLog": "**Alert:** Pipeline failure in `order-service` during compilation. \n**Details:** `cannot use order (variable of type Order) as type Base in variable declaration` at `order_processor.go:42` due to Go's type composition model.",
+  "sentAt": "2026-12-15T01:54:34.731Z"
 }
