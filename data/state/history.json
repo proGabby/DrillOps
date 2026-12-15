@@ -42,7 +42,8 @@
     "sre-006",
     "tool-007",
     "arch-008",
-    "inc-007"
+    "inc-007",
+    "go-007"
   ],
   "history": [
     {
@@ -259,6 +260,11 @@
       "drill_id": "inc-007",
       "domain": "Incident Triage",
       "completed_at": "2026-12-13T21:44:18.590Z"
+    },
+    {
+      "drill_id": "go-007",
+      "domain": "Backend with Go",
+      "completed_at": "2026-12-15T13:58:54.862Z"
     }
   ]
 }
