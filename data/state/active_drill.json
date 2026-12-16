@@ -20,6 +20,6 @@
     "pitfalls": "Relying on truthy checks `if (process.env.PORT)` and getting port strings instead of integers, causing subtle string concatenation bugs (`port + 1` becoming `\"30001\"`).",
     "key_takeaway": "All `process.env` values are strings; always validate and explicitly parse booleans and numbers."
   },
-  "aiMockLog": "[P1] Incident Alert: Feature 'beta-launch' unexpectedly active in production despite .env configuration. Telemetry confirms unexpected boolean evaluation of environment variables in the core service runtime.",
-  "sentAt": "2026-12-16T02:23:19.667Z"
+  "aiMockLog": "[INCIDENT #4092] Production alert: Feature flag `FEATURE_ENABLED` evaluated to truthy despite being set to `false` in environment variables. Engineering investigation needed immediately to prevent unauthorized feature rollout.",
+  "sentAt": "2026-12-16T08:37:25.759Z"
 }
