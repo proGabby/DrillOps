@@ -43,7 +43,8 @@
     "tool-007",
     "arch-008",
     "inc-007",
-    "go-007"
+    "go-007",
+    "node-006"
   ],
   "history": [
     {
@@ -265,6 +266,11 @@
       "drill_id": "go-007",
       "domain": "Backend with Go",
       "completed_at": "2026-12-15T13:58:54.862Z"
+    },
+    {
+      "drill_id": "node-006",
+      "domain": "Node.js Backend & Libuv",
+      "completed_at": "2026-12-16T17:18:22.854Z"
     }
   ]
 }
