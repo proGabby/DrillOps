@@ -51,7 +51,8 @@
     "tool-009",
     "arch-009",
     "arch-010",
-    "inc-008"
+    "inc-008",
+    "inc-009"
   ],
   "history": [
     {
@@ -313,6 +314,11 @@
       "drill_id": "inc-008",
       "domain": "Incident Triage",
       "completed_at": "2026-12-20T12:25:38.832Z"
+    },
+    {
+      "drill_id": "inc-009",
+      "domain": "Incident Triage",
+      "completed_at": "2026-12-20T21:39:08.230Z"
     }
   ]
 }
