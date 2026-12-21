@@ -52,7 +52,8 @@
     "arch-009",
     "arch-010",
     "inc-008",
-    "inc-009"
+    "inc-009",
+    "devops-005"
   ],
   "history": [
     {
@@ -319,6 +320,11 @@
       "drill_id": "inc-009",
       "domain": "Incident Triage",
       "completed_at": "2026-12-20T21:39:08.230Z"
+    },
+    {
+      "drill_id": "devops-005",
+      "domain": "DevOps & Containers",
+      "completed_at": "2026-12-21T15:31:24.345Z"
     }
   ]
 }
