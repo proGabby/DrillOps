@@ -1,1 +1,25 @@
-null
+{
+  "date": "2026-12-22",
+  "topic": {
+    "key": "golang",
+    "name": "Backend with Go",
+    "file": "golang.json"
+  },
+  "question": {
+    "id": "go-008",
+    "title": "String Immutability & Memory Allocation (strings.Builder)",
+    "domain": "Backend with Go",
+    "difficulty": "Beginner",
+    "scenario": "A loop concatenates 50,000 log strings: `var log string; for _, line := range lines { log += line + \"\\n\" }`. In load testing, CPU usage spikes to 100% and memory usage climbs by hundreds of megabytes.",
+    "question": "Why are Go strings immutable, why does string concatenation (`+=`) in loops cause O(N^2) memory allocations, and how does `strings.Builder` achieve zero-allocation string construction?",
+    "hints": [
+      "Strings are read-only byte slices (`struct { Data *byte, Len int }`).",
+      "Each `+=` allocates a new backing buffer and copies all previous bytes."
+    ],
+    "answer": "1. **String Immutability & O(N^2) Allocations:**\nStrings in Go are immutable. Every time you execute `log += line`, the Go runtime cannot resize the existing string in place. It must allocate a brand-new heap memory block of size `len(log) + len(line)` and copy all previous bytes into the new buffer. In a loop of 50,000 items, this results in quadratic O(N^2) memory copying and massive GC churn.\n\n2. **The Fix (strings.Builder):**\nUse `strings.Builder`, which writes bytes into an internal dynamically growing slice buffer and converts to a string with zero memory allocations:\n```go\nvar builder strings.Builder\nbuilder.Grow(approximateSize) // Pre-allocate buffer if size is known\nfor _, line := range lines {\n    builder.WriteString(line)\n    builder.WriteByte('\\n')\n}\nresult := builder.String()\n```",
+    "pitfalls": "Copying a `strings.Builder` value by value after writing to it. The builder checks for pointer mutation and panics if copied.",
+    "key_takeaway": "Never use `+=` in loops for string concatenation; use `strings.Builder` for linear performance and zero unnecessary allocations."
+  },
+  "aiMockLog": "**Alert:** Pod `auth-svc",
+  "sentAt": "2026-12-22T00:40:05.907Z"
+}
