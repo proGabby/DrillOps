@@ -55,7 +55,8 @@
     "inc-009",
     "devops-005",
     "go-008",
-    "go-009"
+    "go-009",
+    "node-007"
   ],
   "history": [
     {
@@ -337,6 +338,11 @@
       "drill_id": "go-009",
       "domain": "Backend with Go",
       "completed_at": "2026-12-22T23:10:38.307Z"
+    },
+    {
+      "drill_id": "node-007",
+      "domain": "Node.js Backend & Libuv",
+      "completed_at": "2026-12-23T13:54:11.095Z"
     }
   ]
 }
