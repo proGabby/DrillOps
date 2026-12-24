@@ -57,7 +57,8 @@
     "go-008",
     "go-009",
     "node-007",
-    "sre-009"
+    "sre-009",
+    "sre-010"
   ],
   "history": [
     {
@@ -349,6 +350,11 @@
       "drill_id": "sre-009",
       "domain": "SRE",
       "completed_at": "2026-12-24T13:58:22.765Z"
+    },
+    {
+      "drill_id": "sre-010",
+      "domain": "SRE",
+      "completed_at": "2026-12-24T22:58:29.946Z"
     }
   ]
 }
