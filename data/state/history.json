@@ -61,7 +61,8 @@
     "sre-010",
     "tool-010",
     "tool-011",
-    "arch-011"
+    "arch-011",
+    "arch-012"
   ],
   "history": [
     {
@@ -373,6 +374,11 @@
       "drill_id": "arch-011",
       "domain": "Architecture",
       "completed_at": "2026-12-26T13:13:44.424Z"
+    },
+    {
+      "drill_id": "arch-012",
+      "domain": "Architecture",
+      "completed_at": "2026-12-26T21:53:21.535Z"
     }
   ]
 }
