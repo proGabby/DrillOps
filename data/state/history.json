@@ -66,7 +66,8 @@
     "inc-010",
     "inc-011",
     "devops-006",
-    "go-010"
+    "go-010",
+    "go-011"
   ],
   "history": [
     {
@@ -403,6 +404,11 @@
       "drill_id": "go-010",
       "domain": "Backend with Go",
       "completed_at": "2026-12-29T15:05:55.445Z"
+    },
+    {
+      "drill_id": "go-011",
+      "domain": "Backend with Go",
+      "completed_at": "2026-12-29T23:42:04.598Z"
     }
   ]
 }
