@@ -72,7 +72,8 @@
     "node-009",
     "sre-011",
     "sre-012",
-    "tool-012"
+    "tool-012",
+    "tool-013"
   ],
   "history": [
     {
@@ -439,6 +440,11 @@
       "drill_id": "tool-012",
       "domain": "Tools",
       "completed_at": "2027-01-01T15:01:25.645Z"
+    },
+    {
+      "drill_id": "tool-013",
+      "domain": "Tools",
+      "completed_at": "2027-01-01T23:42:19.167Z"
     }
   ]
 }
